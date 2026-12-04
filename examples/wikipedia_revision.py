@@ -4,7 +4,7 @@ import argparse
 import json
 from urllib.parse import quote
 
-from http_json import get_json
+from http_json import get_json, source_metadata
 
 WIKI = "https://en.wikipedia.org"
 
@@ -19,9 +19,10 @@ def main():
 
     url = f"{WIKI}/w/rest.php/v1/page/{quote(title.replace(' ', '_'), safe='')}/bare"
     page = get_json(url)
+    source = source_metadata(url)
     revision = page["latest"]
     print(json.dumps({
-        "source_url": url,
+        **source,
         "title": page["title"],
         "revision_id": revision["id"],
         "revision_time_utc": revision["timestamp"],
